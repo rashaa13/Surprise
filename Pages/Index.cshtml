@@ -1,0 +1,274 @@
+﻿@page
+@model IndexModel
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>7Pack | رمضان كريم</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma;
+            background: radial-gradient(circle at top,#f6d9a5,#7a4a1c);
+            color: white;
+            text-align: center;
+        }
+
+        .container {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .card {
+            background: rgba(0,0,0,0.35);
+            padding: 45px 30px;
+            border-radius: 28px;
+            width: 95%;
+            max-width: 480px;
+            box-shadow: 0 20px 50px rgba(0,0,0,.45);
+            animation: fade .8s ease;
+        }
+
+        .logo-circle {
+            width: 160px;
+            height: 160px;
+            margin: auto;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,.4);
+            overflow: hidden;
+            animation: logoPulse 2s infinite;
+        }
+
+            .logo-circle img {
+                width: 85%;
+            }
+
+        h1 {
+            font-size: 38px;
+            margin: 20px 0 10px;
+        }
+
+        p {
+            font-size: 19px;
+            line-height: 1.9;
+        }
+
+        .countdown-box {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+        }
+
+        .time-box {
+            background: rgba(255,255,255,.15);
+            border-radius: 15px;
+            padding: 12px 10px;
+            width: 22%;
+        }
+
+            .time-box span {
+                display: block;
+                font-size: 30px;
+                font-weight: bold;
+                color: #ffd27a;
+                transition: transform 0.3s ease;
+            }
+
+            .time-box small {
+                font-size: 14px;
+                opacity: .9;
+            }
+
+        .btn {
+            background: linear-gradient(135deg,#c98b35,#ffcc70);
+            border: none;
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 12px;
+            cursor: pointer;
+            color: #4b2c0f;
+            box-shadow: 0 6px 18px rgba(0,0,0,.35);
+            margin-top: 20px;
+            transition: .3s;
+        }
+
+            .btn:hover {
+                transform: scale(1.05);
+            }
+
+        .hidden {
+            display: none;
+        }
+
+        keyframes fade {
+            from
+
+        {
+            opacity: 0;
+            transform: translateY(25px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        }
+
+        keyframes logoPulse {
+            0%,100%
+
+        {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.05);
+        }
+
+        }
+
+        media(max - width:400px) {
+            h1
+
+        {
+            font-size: 28px;
+        }
+
+        p {
+            font-size: 16px;
+        }
+
+        .time-box span {
+            font-size: 24px;
+        }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="card">
+
+            <div class="logo-circle">
+                <img src="/images/logo.png">
+            </div>
+
+            <h1>🌙 رمضان كريم 🌙</h1>
+
+            <!-- Countdown -->
+            <div id="countdown" class="countdown-box">
+                <div class="time-box">
+                    <span id="days">0</span>
+                    <small>يوم</small>
+                </div>
+                <div class="time-box">
+                    <span id="hours">0</span>
+                    <small>ساعة</small>
+                </div>
+                <div class="time-box">
+                    <span id="minutes">0</span>
+                    <small>دقيقة</small>
+                </div>
+                <div class="time-box">
+                    <span id="seconds">0</span>
+                    <small>ثانية</small>
+                </div>
+            </div>
+
+            <!-- Button to show greeting -->
+            <button class="btn" onclick="showGreeting()">عرض  🎁</button>
+
+            <!-- Greeting message -->
+            <div id="msg" class="hidden">
+                <p>
+                    تتقدم شركة <b>7Pack</b> بأصدق التهاني بمناسبة شهر رمضان المبارك 🤍<br>
+                    سائلين الله أن يعيده عليكم بالخير واليُمن والبركات ✨<br><br>
+                    <b>كل عام وأنتم بخير</b>
+                </p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // التاريخ النهائي للعد التنازلي
+        const targetDate = new Date("2026-02-18T00:00:00").getTime();
+
+        const daysEl = document.getElementById("days");
+        const hoursEl = document.getElementById("hours");
+        const minutesEl = document.getElementById("minutes");
+        const secondsEl = document.getElementById("seconds");
+
+        const countdownBox = document.getElementById("countdown");
+        const msgEl = document.getElementById("msg");
+
+        // تحديث العد التنازلي
+        function updateCountdown(){
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if(diff <= 0){
+                countdownBox.style.display = "none";
+                showGreeting();
+                return;
+            }
+
+            const days = Math.floor(diff / (1000*60*60*24));
+            const hours = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+            const minutes = Math.floor((diff % (1000*60*60)) / (1000*60));
+            const seconds = Math.floor((diff % (1000*60)) / 1000);
+
+            daysEl.innerText = days;
+            hoursEl.innerText = hours;
+            minutesEl.innerText = minutes;
+            secondsEl.innerText = seconds;
+
+            [daysEl,hoursEl,minutesEl,secondsEl].forEach(el=>{
+                el.style.transform="scale(1.2)";
+                setTimeout(()=> el.style.transform="scale(1)",200);
+            });
+        }
+
+        // Confetti effect
+        function createConfetti(){
+            for(let i=0;i<100;i++){
+                const confetti = document.createElement("div");
+                confetti.classList.add("confetti");
+                confetti.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 50%)`;
+                confetti.style.left = Math.random()*100 + "vw";
+                confetti.style.animationDuration = (2 + Math.random()*3) + "s";
+                confetti.style.width = (5 + Math.random()*5) + "px";
+                confetti.style.height = confetti.style.width;
+                document.body.appendChild(confetti);
+                setTimeout(()=> confetti.remove(),5000);
+            }
+        }
+
+        // Show greeting + confetti
+        function showGreeting(){
+            msgEl.classList.remove("hidden");
+            createConfetti();
+        }
+
+        // تحديث كل ثانية
+        setInterval(updateCountdown,1000);
+        updateCountdown();
+    </script>
+
+</body>
+</html>
